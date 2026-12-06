@@ -1,0 +1,1 @@
+& $env:ANDROID_NDK_HOME/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android24-clang++ -std=c++17 -O2 -g -fno-inline -fPIC -shared lab1.cpp -o lab1.so

@@ -1,0 +1,23 @@
+sub_1300:
+    CMP     W0, #0
+    B.LE    loc_fail
+
+    CMP     W0, #8
+    B.GT    loc_fail
+
+    MOV     W8, #0
+    MOV     W9, #0
+
+loc_loop:
+    LDRB    W10, [X1,W8,UXTB]
+    EOR     W9, W9, W10
+    ADD     W8, W8, #1
+    CMP     W8, W0
+    B.LT    loc_loop
+
+    AND     W0, W9, #0xFF
+    RET
+
+loc_fail:
+    MOV     W0, #-1
+    RET

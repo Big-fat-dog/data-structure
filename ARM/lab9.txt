@@ -1,0 +1,86 @@
+.text:0000000000004678 ; int __fastcall validate_config(const Config *config)
+.text:0000000000004678                 EXPORT validate_config
+.text:0000000000004678 validate_config                         ; DATA XREF: LOAD:0000000000000330↑o
+.text:0000000000004678 config = X0                             ; const Config *
+.text:0000000000004678 ; __unwind {
+.text:0000000000004678                 CBZ             config, locret_46D4
+.text:000000000000467C                 LDR             W8, [config]
+.text:0000000000004680                 CMP             W8, #2  ; 比较version是否<2
+.text:0000000000004684                 B.GE            loc_4690 ; 读了config+12字节
+.text:0000000000004688                 MOV             W0, WZR ; 小于2就返回0
+.text:000000000000468C                 RET
+.text:0000000000004690 ; ---------------------------------------------------------------------------
+.text:0000000000004690
+.text:0000000000004690 loc_4690                                ; CODE XREF: validate_config+C↑j
+.text:0000000000004690 config = X0                             ; const Config * ; 读了config+12字节
+.text:0000000000004690                 LDR             W9, [config,#0xC]
+.text:0000000000004694                 TBNZ            W9, #0, loc_46A0 ; 比了bit0 是否为0，这里读的是flag
+.text:0000000000004698                 MOV             W0, WZR
+.text:000000000000469C                 RET
+.text:00000000000046A0 ; ---------------------------------------------------------------------------
+.text:00000000000046A0
+.text:00000000000046A0 loc_46A0                                ; CODE XREF: validate_config+1C↑j
+.text:00000000000046A0 config = X0                             ; const Config * ; flag bit0不是0就来这，先读userid
+.text:00000000000046A0                 LDR             W8, [config,#4]
+.text:00000000000046A4                 TBNZ            W9, #1, loc_46B8 ; 看刚刚flag的bit1 是否不等于0
+.text:00000000000046A8                 CMP             W8, #1
+.text:00000000000046AC                 B.GE            loc_46C8 ; 这里竟然拿userid和1比，奇怪《=0为啥要改成>1跳转呢。
+.text:00000000000046B0                 MOV             W0, WZR
+.text:00000000000046B4                 RET
+.text:00000000000046B8 ; ---------------------------------------------------------------------------
+.text:00000000000046B8
+.text:00000000000046B8 loc_46B8                                ; CODE XREF: validate_config+2C↑j
+.text:00000000000046B8 config = X0                             ; const Config * ; userid和100比较
+.text:00000000000046B8                 CMP             W8, #0x64 ; 'd'
+.text:00000000000046BC                 B.GE            loc_46C8
+.text:00000000000046C0                 MOV             W0, WZR
+.text:00000000000046C4                 RET
+.text:00000000000046C8 ; ---------------------------------------------------------------------------
+.text:00000000000046C8
+.text:00000000000046C8 loc_46C8                                ; CODE XREF: validate_config+34↑j
+.text:00000000000046C8                                         ; validate_config+44↑j
+.text:00000000000046C8 config = X0                             ; const Config *
+.text:00000000000046C8                 LDR             W8, [config,#0x10]
+.text:00000000000046CC                 CMP             W8, #3  ; 读status，不等于3就置零
+.text:00000000000046D0                 CSET            W0, EQ
+.text:00000000000046D4
+.text:00000000000046D4 locret_46D4                             ; CODE XREF: validate_config↑j
+.text:00000000000046D4                 RET
+.text:00000000000046D4 ; } // starts at 4678
+.text:00000000000046D4 ; End of function validate_config
+
+.text:00000000000046D8 ; =============== S U B R O U T I N E =======================================
+.text:00000000000046D8
+.text:00000000000046D8
+.text:00000000000046D8 ; void __fastcall enable_admin(Config *config)
+.text:00000000000046D8                 EXPORT enable_admin
+.text:00000000000046D8 enable_admin                            ; DATA XREF: LOAD:0000000000000348↑o
+.text:00000000000046D8 config = X0                             ; Config *
+.text:00000000000046D8 ; __unwind {
+.text:00000000000046D8                 CBZ             config, locret_46E8
+.text:00000000000046DC                 LDR             W8, [config,#0xC]
+.text:00000000000046E0                 ORR             W8, W8, #2 ; or2 提权
+.text:00000000000046E4                 STR             W8, [config,#0xC]
+.text:00000000000046E8
+.text:00000000000046E8 locret_46E8                             ; CODE XREF: enable_admin↑j
+.text:00000000000046E8                 RET
+.text:00000000000046E8 ; } // starts at 46D8
+.text:00000000000046E8 ; End of function enable_admin
+.text:00000000000046E8
+.text:00000000000046EC
+.text:00000000000046EC ; =============== S U B R O U T I N E =======================================
+.text:00000000000046EC
+.text:00000000000046EC
+.text:00000000000046EC ; int __fastcall is_debug_enabled(const Config *config)
+.text:00000000000046EC                 EXPORT is_debug_enabled
+.text:00000000000046EC is_debug_enabled                        ; DATA XREF: LOAD:0000000000000360↑o
+.text:00000000000046EC config = X0                             ; const Config *
+.text:00000000000046EC ; __unwind {
+.text:00000000000046EC                 CBZ             config, locret_46F8
+.text:00000000000046F0                 LDR             W8, [config,#0xC]
+.text:00000000000046F4                 UBFX            W0, W8, #5, #1 ; 提取偏移5也就是 提取bit5
+.text:00000000000046F8
+.text:00000000000046F8 locret_46F8                             ; CODE XREF: is_debug_enabled↑j
+.text:00000000000046F8                 RET
+.text:00000000000046F8 ; } // starts at 46EC
+.text:00000000000046F8 ; End of function is_debug_enabled

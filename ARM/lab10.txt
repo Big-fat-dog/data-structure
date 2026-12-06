@@ -1,0 +1,32 @@
+.data.rel.ro:000000000000FC98 ; `vtable for'Processor
+.data.rel.ro:000000000000FC98 _ZTV9Processor  DCQ 0                   ; DATA XREF: LOAD:0000000000000680↑o
+.data.rel.ro:000000000000FC98                                         ; Processor::Processor(void)+4↑o ...
+.data.rel.ro:000000000000FC98                                         ; offset to this
+.data.rel.ro:000000000000FCA0                 DCQ _ZTI9Processor      ; `typeinfo for'Processor
+.data.rel.ro:000000000000FCA8                 DCQ _ZN9Processor7processEi ; Processor::process(int)
+.data.rel.ro:000000000000FCB0                 DCQ _ZN9Processor7getTypeEv ; Processor::getType(void)
+.data.rel.ro:000000000000FCB8                 DCQ _ZN9ProcessorD2Ev   ; Processor::~Processor()
+.data.rel.ro:000000000000FCC0                 DCQ _ZN9ProcessorD0Ev   ; Processor::~Processor()
+.data.rel.ro:000000000000FCC8                 WEAK _ZTV13SafeProcessor
+问题来了，虚表起始位置是FC98，接着是FCA0，这两个都不是函数，那为什么BLR是直接 BLR X8的 
+
+.data.rel.ro:000000000000FC38 ; `vtable for'FastProcessor
+.data.rel.ro:000000000000FC38 _ZTV13FastProcessor DCQ 0               ; DATA XREF: LOAD:0000000000000548↑o
+.data.rel.ro:000000000000FC38                                         ; FastProcessor::FastProcessor(void)+18↑o ...
+.data.rel.ro:000000000000FC38                                         ; offset to this
+.data.rel.ro:000000000000FC40                 DCQ _ZTI13FastProcessor ; `typeinfo for'FastProcessor
+.data.rel.ro:000000000000FC48                 DCQ _ZN13FastProcessor7processEi ; FastProcessor::process(int)
+.data.rel.ro:000000000000FC50                 DCQ _ZN13FastProcessor7getTypeEv ; FastProcessor::getType(void)
+.data.rel.ro:000000000000FC58                 DCQ _ZN9ProcessorD2Ev   ; Processor::~Processor()
+.data.rel.ro:000000000000FC60                 DCQ _ZN13FastProcessorD0Ev ; FastProcessor::~FastProcessor()
+.data.rel.ro:000000000000FC68                 DCQ _ZN13FastProcessor5extraEi ; FastProcessor::extra(int)
+
+.data.rel.ro:000000000000FCC8 ; `vtable for'SafeProcessor
+.data.rel.ro:000000000000FCC8 _ZTV13SafeProcessor DCQ 0               ; DATA XREF: LOAD:0000000000000668↑o
+.data.rel.ro:000000000000FCC8                                         ; SafeProcessor::SafeProcessor(void)+18↑o ...
+.data.rel.ro:000000000000FCC8                                         ; offset to this
+.data.rel.ro:000000000000FCD0                 DCQ _ZTI13SafeProcessor ; `typeinfo for'SafeProcessor
+.data.rel.ro:000000000000FCD8                 DCQ _ZN13SafeProcessor7processEi ; SafeProcessor::process(int)
+.data.rel.ro:000000000000FCE0                 DCQ _ZN13SafeProcessor7getTypeEv ; SafeProcessor::getType(void)
+.data.rel.ro:000000000000FCE8                 DCQ _ZN9ProcessorD2Ev   ; Processor::~Processor()
+.data.rel.ro:000000000000FCF0                 DCQ _ZN13SafeProcessorD0Ev ; SafeProcessor::~SafeProcessor()
